@@ -1,0 +1,27 @@
+# Python and test outputs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+# LaTeX build products
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+examples/synthetic_draft_snippet.pdf
+# Local audit inputs / outputs and environment
+private/
+audit-output/
+.env
+.env.*
+!.env.example
+left.csv
+right.csv
+node_modules/
+.DS_Store
+Thumbs.db

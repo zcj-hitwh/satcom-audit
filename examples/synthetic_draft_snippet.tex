@@ -1,0 +1,59 @@
+% Invented teaching fixture. Labels C1--C8 are stable evidence anchors.
+% The two verbatim blocks contain UTF-8 CSV. No manuscript inputs are required.
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\begin{document}
+\section*{A synthetic two-satellite link study}
+\paragraph{C1. Travel time.}
+At an exact slant range of 810 km, a one-way signal reached the handset in
+2.00 ms. Times are reported to the nearest 0.01 ms.
+
+\paragraph{C2. Waveform.}
+The occupied band is 4 MHz. Two nonzero paths have a measured arrival-time
+difference of 1.5 microseconds after synchronization at the same receiver.
+The model claims at most 45 degrees of unwrapped relative phase change across
+the occupied band. A 1.0 microsecond CP covers both arrivals in every symbol.
+The measured residual frequency offset is 500 Hz at a subcarrier spacing of
+25 kHz. We use a custom waveform.
+
+\paragraph{C3. Operating band.}
+The 1640 MHz downlink is in NR band n255 as defined by TS 38.101-5 V17.9.0.
+
+\paragraph{C4. Power.}
+Two transmitters simultaneously deliver 9 W each before their output filters.
+Each satisfies a 10 W cap, and the total at that same plane stays within 14 W.
+
+\paragraph{C5. Service metric.}
+We define effective rate as the equally weighted mean of each draw's raw
+rate multiplied by its clipped completion fraction. Two draws have raw
+rates of 4 and 12 Mbit/s and completion fractions of 1 and 0.25,
+respectively. The reported effective rate is 5 Mbit/s.
+
+\paragraph{C6. Control timing.}
+A measured update took 18 ms on the serial critical path from observation
+to command. Each such update meets its 6 ms deadline on the measured system.
+
+\paragraph{C7. Paired comparison.}
+Both methods used identical slot membership, geometry and visibility rules.
+In the receipts, \texttt{start} means visible at slot start and
+\texttt{whole} means visible throughout the slot. Geometry labels identify
+immutable orbit and terminal inputs. The chosen satellite is a method output.
+\begin{verbatim}
+% BEGIN LEFT
+network,slot,realization,geometry_id,visibility,selected_sat
+N1,1,R0,G1,start,S7
+N1,2,R0,G2,start,S8
+% END LEFT
+% BEGIN RIGHT
+network,slot,realization,geometry_id,visibility,selected_sat
+N1,1,R0,G1,whole,S7
+N1,3,R0,G3,whole,S9
+% END RIGHT
+\end{verbatim}
+
+\paragraph{C8. Scope.}
+With the constellation held at 840 satellites, the recorded two- and
+three-satellite cluster means were 3.4 and 3.1 Mbit/s. Two cooperating
+satellites are therefore globally optimal at all constellation densities.
+No other cluster sizes, slot-level sweep records or densities are supplied.
+\end{document}
